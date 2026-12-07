@@ -50,8 +50,8 @@ def test_registration_with_already_existed_user(driver):
     registration_page = RegistrationPage(driver)
 
     user = User(
-        "manuel65@gmail.com",
-        "Manuel1234"
+        "manuel@gmail.com",
+        "Manuel12345$"
     )
     registration_page.open_registration_form()
     registration_page.fill_email(user.username)

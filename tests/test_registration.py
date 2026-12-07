@@ -1,7 +1,7 @@
 from pages.registration_page import RegistrationPage
 
-VALID_EMAIL = "manuel_008@gmail.com"
-VALID_PASSWORD = "Manuel12345$"
+VALID_EMAIL = "manuel_008@gmail.com"    #yaroslava.tata@gmail.com
+VALID_PASSWORD = "Manuel12345$" #Pass$1234-
 INVALID_EMAIL = "manuelgmail.com"
 INVALID_PASSWORD = "Ma1234"
 

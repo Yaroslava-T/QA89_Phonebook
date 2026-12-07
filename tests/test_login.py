@@ -1,7 +1,7 @@
 from pages.login_page import LoginPage
 
-VALID_EMAIL = "manuel@gmail.com"
-VALID_PASSWORD = "Manuel12345$"
+VALID_EMAIL = "yaroslava.tata@gmail.com"    #yaroslava.tata@gmail.com   #manuel@gmail.com
+VALID_PASSWORD = "Pass$1234-" #Pass$1234-     #Manuel12345$
 INVALID_EMAIL = "manuelgmail.com"
 INVALID_PASSWORD = "Ma12345"
 
