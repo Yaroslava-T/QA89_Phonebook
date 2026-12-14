@@ -1,6 +1,10 @@
 import pytest                                          # импортирует pytest для работы с фикстурами и тестами
 from selenium import webdriver                         # импортирует WebDriver для управления браузером
 
+from models.contact import Contact
+from pages.add_contact_page import ContactPage
+from pages.contacts_page import ContactsPage
+from pages.faker_1 import fake
 from pages.login_page import LoginPage                  # импортирует класс LoginPage для работы со страницей авторизации
 from tests.test_login import VALID_EMAIL, VALID_PASSWORD  # импортирует данные для входа из файла test_login.py
 
@@ -33,3 +37,22 @@ def authenticated_driver(driver):
     login_page.submit_login()                                       # нажимает Login и запускает процесс авторизации
     assert login_page.is_logged_in(), "Авторизация не выполнена"     # дожидается появления Sign Out и проверяет успешный вход
     return driver                                                   # возвращает авторизованный браузер / передаёт его тесту
+
+@pytest.fixture
+def ensure_min_contacts(authenticated_driver):
+    contacts_page = ContactsPage(authenticated_driver)
+    contact_page = ContactPage(authenticated_driver)
+    contacts_page.open_contacts_page()
+
+    while contacts_page.total_contact_card_count()<3:
+        contact_example = Contact(
+            name=fake.name(),
+            last_name=fake.last_name(),
+            phone=fake.unique.numerify("05########"),
+            email=fake.unique.email(),
+            address=fake.address(),
+            description=fake.sentence(nb_words=5)
+        )
+        contact_page.create_contact(contact_example)
+    return authenticated_driver
+

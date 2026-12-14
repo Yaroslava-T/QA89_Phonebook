@@ -1,5 +1,4 @@
 import random
-
 from faker import Faker
 
 from models.contact import Contact                              # импортирует класс Contact для хранения данных контакта

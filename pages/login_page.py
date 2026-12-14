@@ -1,3 +1,4 @@
+from selenium.common import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
@@ -31,7 +32,8 @@ class LoginPage(BasePage):
         self.fill(self.PASSWORD_INPUT, password)
 
     def submit_login(self):
-        self.driver.find_element(*self.LOGIN_BTN).click()   # знак * делает распаковку кортежа. Для чего?
+        # self.driver.find_element(*self.LOGIN_BTN).click()   # знак * делает распаковку кортежа.
+        # Знак * разделает кортеж на отдельные аргументы, которые ожидает метод find_element().
         self.click(self.LOGIN_BTN)
 
     # def is_logged(self):
@@ -47,7 +49,8 @@ class LoginPage(BasePage):
                 expected_conditions.visibility_of_element_located(self.SIGN_OUT_BTN)
             )
             return True
-        except TimeoutError:
+        # except TimeoutError:
+        except TimeoutException:
             return False
 
 
